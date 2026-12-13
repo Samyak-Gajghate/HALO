@@ -1,0 +1,24 @@
+# Decisions, assumptions and open verifications
+
+No final project licence has been chosen. `LICENSE.TODO` is deliberate. Every item below is an assumption or unresolved decision, **not a verified fact**.
+
+1. **Authority:** Technical Document is authoritative for architecture; Plan for phasing; PRD for acceptance; Design for UI. Palette extraction is daemon-owned, despite Plan §5 suggesting UI. // VERIFY: Phase 0 palette implementation and licence.
+2. **IPC:** Only the session D-Bus. The shared-memory spectrum fallback in Technical §4.7 is incompatible with the hard rule; do not use it. // VERIFY: S3 bus overhead.
+3. **Layout:** Technical §10 lists folders, not filenames. Crate modules and fixtures are kept under those folders. // VERIFY: desired long-term naming.
+4. **Timing:** internal clock unit is monotonic milliseconds (f64 position); external D-Bus unit is seconds and microseconds. Renderer treats anchor reception as local monotonic base because raw epochs differ. // VERIFY: actual monotonic-clock epoch mapping for a future service.
+5. **Clock sanity:** when `position_always_zero` is set, a reported zero cannot overwrite a predicted position on play/pause; explicit `Seeked(0)` remains authoritative. // VERIFY: S2 per-player handling and zero detection.
+6. **Runtime/glue:** Tokio is selected as an async executor; Serde, TOML, rusqlite and zbus are glue for specified features. All APIs and versions require pinning/verification. // VERIFY: S5 licences, crate API, build on supported Rust.
+7. **Lyrics:** this slice supports line LRC, not AMLL word timing/TTML/YRC/QRC; its positive cache stores parsed JSON. Provider preference scores word before line in future; current parser is line-only. // VERIFY: S4 coverage, priority/scoring and legal permission.
+8. **Provider:** LRCLIB URLs, headers, rate limits and response schema are unknown here. Its network adapter intentionally returns an unverified error rather than guessing an endpoint. // VERIFY: actual endpoint, limits and licence before enablement.
+9. **TTL:** negative misses expire after 24 hours and positive entries persist; matching uses normalised fields and duration with 2 s tolerance. // VERIFY: policy and content retention.
+10. **Pack limits:** 5 MiB is a conservative interpretation of 'about 5 MB'; thickness 1–8% is the design range; min text contrast is 4.5 and pulse cap is 3/s. `active_scale` range 0.5–3, brightness core/halo 0–1 are provisional. // VERIFY: approve global limits and accessibility standard.
+11. **Pack safety:** conservative sanitizer rejects all CSS URLs and imports, including safe relative URLs for now. SVG files are rejected until a verified sanitizer exists; ZIP extraction now has traversal, size and special-file checks, but remains not compiler-verified. // VERIFY: safe local asset syntax and SVG sanitizer.
+12. **GNOME:** metadata declares shell 46 and 50 as proposed targets, not proof of compatibility. GJS D-Bus API use is a stub. // VERIFY: S3 exact supported shell versions and introspection API.
+13. **MPRIS fake player:** test tool is a scripted model and D-Bus publication prototype; zbus macro signatures, MPRIS bus ownership and signals must be confirmed before declaring it a compliant test player. // VERIFY: S2 with a live bus.
+14. **Deferred:** audio, shell drawing, Spicetify, layer shell, site, and distributable `.deb`/Flatpak packaging stay TODO. The daemon D-Bus, palette pure functions, simple TypeScript renderer and activation files are unverified source implementations. // VERIFY: gates S1–S6 and packaging details.
+15. **Conflicts:** PRD F6 wants palette before lyrics, while Technical track-change flow publishes palette after `LyricsReady`; defer scheduling decision. Per-track/global offsets must be reconciled with a single IPC property. // VERIFY: Phase 1 specification reconciliation.
+16. **CI:** only format, Clippy and unit tests are configured for now; nightly VM test and .deb packaging are Phase 5 work. // VERIFY: runner/toolchain provisioning.
+
+17. **Phase 1 verification:** Rust installation failed due DNS, so no crate APIs, integration tests, service introspection or runtime behaviour is verified. MPRIS currently scans at 250ms rather than handling property-change signals; metadata `mpris:trackid` is omitted pending verified object-path conversion; `Seeked` subscription and rapid-skip cancellation are TODO(S2). D-Bus `a{sv}` uses provisional `json` keys, subject to explicit wire mapping review. // VERIFY: S2.
+18. **UI:** browser has no direct D-Bus facility, so a typed bridge interface is defined but a Tauri backend is not built; no network IPC added. // VERIFY: S1 shell bridge.
+19. **Packaging:** user service and D-Bus activation templates added; `.deb` script explicitly blocks until S5 license and dependency audit. // VERIFY: install paths and field values.

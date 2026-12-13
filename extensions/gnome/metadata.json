@@ -1,0 +1,6 @@
+{
+  "uuid": "halo@example.org",
+  "name": "Halo",
+  "description": "Click-through album-coloured audio glow for Halo",
+  "shell-version": ["46", "50"]
+}

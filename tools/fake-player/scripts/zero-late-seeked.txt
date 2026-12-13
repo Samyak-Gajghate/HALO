@@ -1,0 +1,9 @@
+# MPRIS Position remains zero while the predicted clock advances.
+zero on
+play
+sleep 2200
+position 2200000
+sleep 1000
+seeked 1500000
+sleep 200
+pause

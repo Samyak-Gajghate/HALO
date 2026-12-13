@@ -1,0 +1,12 @@
+[package]
+name = "halo-lyrics"
+version = "0.0.0"
+edition = "2021"
+
+[dependencies]
+halo-proto = { path = "../halo-proto" }
+serde_json = "*" # PIN-ME
+rusqlite = { version = "*", features = ["bundled"] } # PIN-ME
+tokio = { version = "*", features = ["rt", "macros", "time"] } # PIN-ME
+reqwest = { version = "*", default-features = false, features = ["rustls", "json", "query"] } # PIN-ME
+roxmltree = "0.21.1"

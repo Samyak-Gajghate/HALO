@@ -1,0 +1,8 @@
+/target/
+*.halopack
+*.sqlite
+.DS_Store
+
+__pycache__/
+/manual-test-results/
+!/site/*.halopack

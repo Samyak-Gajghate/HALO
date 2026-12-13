@@ -1,0 +1,10 @@
+[workspace]
+resolver = "2"
+members = [
+  "crates/halo-proto",
+  "crates/halo-lyrics",
+  "crates/halod",
+  "crates/halo-audio",
+  "tools/fake-player",
+  "presenters/layer-shell",
+]

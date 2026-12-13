@@ -1,0 +1,29 @@
+schema = 1
+id = 'aurora'
+name = 'Aurora'
+version = '1.0.0'
+author = 'Example Author'
+license = 'CC-BY-4.0'
+
+[lyrics]
+css = 'lyrics.css'
+font = 'system'
+active_scale = 1.0
+dim_opacity = 0.4
+word_fill = 'sweep'
+
+[colors]
+accent_source = 'vibrant'
+min_text_contrast = 4.5
+
+[glow]
+edges = ['top', 'bottom', 'left', 'right']
+thickness = 0.03
+core = 0.6
+halo = 0.4
+audio_mapping = 'energy'
+idle = 'fade'
+
+[spotify]
+spicetify_theme = 'Default'
+color_scheme = 'dynamic'

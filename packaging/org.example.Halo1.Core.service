@@ -1,0 +1,4 @@
+[D-BUS Service]
+Name=org.example.Halo1.Core
+Exec=/usr/bin/halod
+SystemdService=halod.service

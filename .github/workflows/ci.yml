@@ -1,0 +1,15 @@
+name: Rust checks
+on:
+  push:
+  pull_request:
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4 # VERIFY: pin action by audited commit SHA before production.
+      - uses: dtolnay/rust-toolchain@stable # VERIFY: pin toolchain/action after Phase 0.
+        with:
+          components: rustfmt, clippy
+      - run: cargo fmt --all -- --check
+      - run: cargo clippy --workspace --all-targets -- -D warnings
+      - run: cargo test --workspace

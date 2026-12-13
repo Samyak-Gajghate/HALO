@@ -1,0 +1,5 @@
+<tt xmlns="http://www.w3.org/ns/ttml" xmlns:ttm="http://www.w3.org/ns/ttml#metadata" xml:lang="en">
+<body><div>
+<p begin="00:01.000" end="3.9s" ttm:agent="v1"><span begin="1s" end="1.8s">Light</span> <span begin="2000ms" end="2.5s">&amp;</span> <span begin="2.6s" end="3.9s">air</span><span ttm:role="x-translation">Lumière et air</span><span ttm:role="x-roman">lait and air</span></p>
+<p begin="4s" dur="2.5s" ttm:agent="v2">Over the sea</p>
+</div></body></tt>

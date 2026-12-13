@@ -1,0 +1,11 @@
+[Unit]
+Description=Halo music companion daemon
+
+[Service]
+Type=dbus
+BusName=org.example.Halo1.Core
+ExecStart=/usr/bin/halod
+Restart=on-failure
+
+[Install]
+WantedBy=default.target

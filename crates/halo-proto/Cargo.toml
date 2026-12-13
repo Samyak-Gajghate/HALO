@@ -1,0 +1,7 @@
+[package]
+name = "halo-proto"
+version = "0.0.0"
+edition = "2021"
+
+[dependencies]
+serde = { version = "*", features = ["derive"] } # PIN-ME

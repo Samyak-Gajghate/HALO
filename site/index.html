@@ -1,0 +1,21 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Halo · Linux lyrics & light</title>
+<style>
+body{font:17px/1.55 system-ui;color:#eeeefa;background:#10121b;margin:0 auto;padding:5vw;max-width:1000px}header,nav,section{display:flex;gap:1rem;align-items:center;justify-content:space-between;flex-wrap:wrap}h1{font-size:clamp(48px,8vw,100px);letter-spacing:-.065em;line-height:1;margin:1em 0 .4em}p{color:#bcc5da;max-width:64ch}a,small{color:#98e7d2}article{flex:1 1 210px;padding:22px;background:#1d2232;border-radius:14px}button{border:none;background:#92e6d1;color:#111828;border-radius:20px;padding:11px 18px;font:inherit;cursor:pointer}#preview{margin:45px auto;padding:8% 5%;text-align:center;border-radius:18px;background:radial-gradient(at top,#263955,#141927);font-weight:bold}h2{margin-top:2em}small{letter-spacing:.16em}button:focus-visible{outline:3px solid white}
+</style>
+<header><b>◯ &nbsp; H A L O</b><nav><a href="#styles">Style packs</a><a href="#start">Setup</a><a href="#privacy">Privacy</a></nav></header>
+<h1>Follow the words.<br>Light the room.</h1>
+<p>Synced lyrics for Linux. Play a song in a desktop music player or browser that shares playback with your desktop. Halo follows along.</p>
+<div id="preview"><small id="now"></small><div>We drift into the morning</div></div>
+<h2 id="styles">Try a style</h2><section></section>
+<h2 id="start">Start listening</h2><p>From the Halo project folder run <code>./run-halo</code>. Import a timed LRC file or opt into LRCLIB in Settings. Use F11 for full screen. Download a pack here and select Install .halopack in Settings.</p>
+<p>Local preview for Ubuntu 24.04. Desktop edges need the separate experimental GNOME extension. Live playback support varies by player.</p>
+<h2 id="privacy">What stays on your device</h2><p>Local mode stores lyrics in your cache. Online mode shares the title and artist with LRCLIB and requests supported album covers from their hosts. Glow reads system output in memory while playing. No microphone, audio recordings, accounts or analytics.</p>
+<script>
+const sets=[['Horizon', 'Wide lower edge', 1.38, '0 -22px 54px -16px'],['Mist', 'Upper edge', 0.84, '0 9px 26px -15px'],['Pulse', 'Top and bottom', 1.3, '0 9px 40px -20px'],['Harbor','Lower edge',.9,'0 -12px 35px -20px'],['Prism','Both sides',1.18,'22px 0 45px -28px'],['Orbit','All edges',1.05,'0 0 26px -12px']];
+for(const [name,desc,size,shadow] of sets){
+const a=document.createElement('article');a.innerHTML='<b>'+name+'</b><p>'+desc+'</p><button>Preview</button> &nbsp; <a download href="'+name.toLowerCase()+'.halopack">Download</a>';
+a.querySelector('button').onclick=()=>{preview.style.boxShadow='inset '+shadow+' #98e7d2'+(name==='Prism'?', inset -22px 0 45px -28px #98e7d2':'');preview.style.fontSize=size*1.8+'rem';now.textContent=name.toUpperCase()};
+document.querySelector('section').append(a)}
+document.querySelector('button').click()
+</script></html>

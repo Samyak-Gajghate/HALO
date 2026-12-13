@@ -1,0 +1,8 @@
+[package]
+name = "halo-fake-player"
+version = "0.0.0"
+edition = "2021"
+
+[dependencies]
+zbus = "*" # PIN-ME
+tokio = { version = "*", features = ["rt-multi-thread", "macros", "time"] } # PIN-ME

@@ -1,0 +1,17 @@
+[package]
+name = "halod"
+version = "0.0.0"
+edition = "2021"
+
+[dependencies]
+halo-proto = { path = "../halo-proto" }
+halo-lyrics = { path = "../halo-lyrics" }
+serde = { version = "*", features = ["derive"] } # PIN-ME
+toml = "*" # PIN-ME
+serde_json = "*" # PIN-ME
+zbus = "*" # PIN-ME
+tokio = { version = "*", features = ["rt-multi-thread", "macros", "time", "sync", "process", "io-util"] } # PIN-ME
+zip = "*" # PIN-ME
+halo-audio = {path="../halo-audio"}
+rustix = { version = "1", features = ["time"] }
+futures-util = { version = "0.3", default-features = false }

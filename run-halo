@@ -1,0 +1,5 @@
+#!/bin/sh
+set -eu
+cd "$(dirname "$0")"
+cargo build --locked --quiet --bin halod
+exec /usr/bin/python3 apps/lyrics-app/halo.py

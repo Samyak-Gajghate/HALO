@@ -1,0 +1,47 @@
+<node>
+  <interface name='org.example.Halo1.Core'>
+    <property name='Version' type='s' access='read'/>
+    <property name='GlowEnabled' type='b' access='readwrite'/>
+    <property name='ExcludedPlayers' type='as' access='readwrite'/>
+    <property name='ActivePack' type='s' access='readwrite'/>
+    <property name='LyricsOffsetMs' type='i' access='readwrite'/>
+    <property name='Amll' type='b' access='readwrite'/>
+    <property name='Online' type='b' access='readwrite'/>
+    <method name='Style'><arg type='ay' direction='in'/><arg type='s' direction='in'/><arg type='s' direction='out'/></method>
+    <method name='PresenterReady'/>
+    <signal name='PresenterConnected'/>
+    <method name='GetNowPlaying'>
+      <arg type='a{sv}' direction='out'/>
+    </method>
+    <method name='FollowPlayer'><arg name='key' type='s' direction='in'/></method>
+    <method name='AlignLyrics'>
+      <arg name='key' type='s' direction='in'/>
+      <arg name='at_ms' type='t' direction='in'/>
+    </method>
+    <method name='ImportLyrics'>
+      <arg type='s' name='key' direction='in'/>
+      <arg type='s' name='input' direction='in'/>
+    </method>
+    <method name='ForgetLyrics'><arg type='s' direction='in'/></method>
+    <method name='GetLyrics'>
+      <arg type='s' name='track_key' direction='in'/>
+      <arg type='s' name='json' direction='out'/>
+    </method>
+    <method name='ListPacks'><arg type='as' direction='out'/></method>
+    <method name='Doctor'><arg type='a{sv}' direction='out'/></method>
+    <signal name='NowPlayingChanged'><arg type='a{sv}'/></signal>
+    <signal name='ClockAnchor'>
+      <arg type='d' name='position_s'/>
+      <arg type='x' name='mono_us'/>
+      <arg type='d' name='rate'/>
+      <arg type='b' name='playing'/>
+    </signal>
+    <signal name='LyricsReady'><arg type='s' name='track_key'/></signal>
+    <signal name='PaletteChanged'><arg type='a{sv}'/></signal>
+    <signal name='Rhythm'><arg type='b' name='attack'/><arg type='d' name='pulse'/><arg type='d' name='bpm'/></signal>
+    <signal name='Spectrum'>
+      <arg type='ad' name='bands'/>
+      <arg type='d' name='energy'/>
+    </signal>
+  </interface>
+</node>
