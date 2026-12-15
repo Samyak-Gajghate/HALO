@@ -45,7 +45,8 @@ if "--lyrics" in sys.argv:
 
 
 rate = 48000
-length = 24
+demo_audio = "--demo-audio" in sys.argv
+length = 32 if demo_audio else 24
 rng = random.Random(8729)
 samples = array.array("d", [0.0]) * rate * length
 
@@ -77,7 +78,7 @@ def note(start, duration, midi, amp, voice):
         samples[offset + j] += val * amp * min(1, j / 64, (duration - t) * 80)
 
 
-for bar, root in enumerate([38, 34, 41, 36, 38, 34, 41, 36, 38, 34, 41, 36]):
+for bar, root in enumerate([38, 34, 41, 36] * (length // 8)):
     base = bar * 2
     chord = [root + 12, root + (15 if root == 38 else 16), root + 19, root + 26]
     for n in chord:
@@ -104,6 +105,12 @@ pcm = array.array(
         for i, v in enumerate(samples)
     ),
 )
+if demo_audio:
+    with wave.open(sys.argv[1], "wb") as out:
+        out.setparams((1, 2, rate, 0, "NONE", "NONE"))
+        out.writeframes(pcm.tobytes())
+    sys.exit(0)
+
 response = subprocess.run(
     ["target/debug/examples/preview"],
     input=pcm.tobytes(),

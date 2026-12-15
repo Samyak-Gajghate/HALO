@@ -1,6 +1,72 @@
-# Halo · local Linux preview
+# HALO
 
-Run `./run-halo` in the project folder with Rust, Python 3.11+, PyGObject and GTK4 installed. Alternatively, the private Ubuntu 24.04 package adds Halo to the application menu. Launch with `halo-window` after installation. Run `halo doctor` while the window is open.
+HALO displays synchronized lyrics, animated scenes and music-reactive lighting. The shared desktop app uses GTK 4 and a Rust service. It follows music from a compatible player. No Docker installation is required.
+
+## Installation
+
+Choose [macOS](#macos), [Ubuntu](#ubuntu) or [Windows](#windows). Install Git and clone the repository once. Replace `REPOSITORY_URL` with the HTTPS URL from the green **Code** button on this page. If you already have the source, open the existing project folder. For a private repository, sign in with a GitHub account that has access.
+
+```sh
+git clone REPOSITORY_URL HALO
+cd HALO
+```
+
+Run the commands below from the folder containing `Cargo.toml`. The first setup downloads dependencies and builds the Rust service. Later launches reuse that build. Each computer needs its own checkout.
+
+### macOS
+
+Use an **Apple silicon Mac** with [Homebrew](https://brew.sh/) installed under `/opt/homebrew`. If you need Git or the Apple developer tools, run `xcode-select --install` in Terminal and finish the installer before cloning.
+
+```sh
+./run-macos --setup
+./run-macos --check
+./run-macos
+```
+
+Setup uses Homebrew for Python 3.14, GTK, PyGObject, Cairo, D-Bus and Rust. To launch again, run `./run-macos`. Choose **Try demo** to hear the instrumental. To react to system playback, enable **Mac audio** on macOS 14.2 or newer and allow system audio recording when prompted. See [Mac audio setup](tools/macos/README.md).
+
+The standalone Swift player is a separate Mac project. The shared installation does not include its YouTube search, streaming player or Metal Motion Studio.
+
+### Ubuntu
+
+Use **Ubuntu 24.04 Desktop** with a graphical login. If Git is missing, install it with `sudo apt update && sudo apt install git` before cloning.
+
+```sh
+./run-ubuntu --setup
+./run-ubuntu --check
+./run-ubuntu
+```
+
+Setup uses sudo to install build tools, GTK, Python bindings, D-Bus and PulseAudio utilities. It sets up Rust if Cargo is missing. Run the app as your regular user. Play a song in an MPRIS-compatible Linux player in the same desktop session. **Try demo** is silent on Linux. For live lighting, use PulseAudio or PipeWire with PulseAudio compatibility.
+
+### Windows
+
+Use **Windows 11 or Windows 10 build 19044 or newer** with [WSL 2 and WSLg](https://learn.microsoft.com/en-us/windows/wsl/tutorials/gui-apps). HALO runs as a Linux app in a Windows desktop window. Install [Git for Windows](https://git-scm.com/download/win) before cloning.
+
+1. If needed, run `wsl --install -d Ubuntu-24.04` in an administrator PowerShell. Restart if prompted.
+2. Open Ubuntu once and create the Linux username and password. Run `wsl -l -v` in PowerShell and check that Ubuntu uses WSL version 2.
+3. Open a regular PowerShell in your Windows checkout, for example `C:\dev\HALO`. If the distribution is listed as `Ubuntu`, run `$env:HALO_WSL_DISTRO = "Ubuntu"` in that shell.
+4. Run the following commands. Use your Linux password when sudo prompts.
+
+```powershell
+.\run-windows.cmd --setup
+.\run-windows.cmd --check
+.\run-windows.cmd
+```
+
+For a checkout inside the Ubuntu filesystem, use the Ubuntu commands from a WSL terminal. **Try demo** is silent. Playback integration requires an MPRIS player on the same Linux session bus. HALO does not directly read Windows media sessions or Windows system audio.
+
+### Troubleshooting
+
+- **Build fails while reading Cargo.lock** — Install [stable Rust](https://rustup.rs/) in the environment where HALO runs. Restart the terminal and rerun setup.
+- **No window appears** — The check command only verifies the build. Launch without `--check`. On Windows, run `wsl --update` and check the distribution name.
+- **No lyrics appear** — Start a compatible player, check playback sources in Settings or import a local LRC file. Online lyric providers require opting in.
+
+See [Working on HALO together](CROSS-PLATFORM.md) for platform differences and development checks.
+
+## Linux preview and features
+
+The following guide covers the original Linux preview. GNOME extensions, MPRIS controls and Spotify integration depend on the Linux desktop. The optional private Ubuntu package provides `halo-window` and `halo doctor`.
 
 ## Preview 8 · timing lyrics
 

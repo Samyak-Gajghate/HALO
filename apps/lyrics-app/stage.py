@@ -1,5 +1,6 @@
 """Halo's listening view. All demo timing is local and synthetic."""
 
+import sys
 import motion
 import kinetic
 import math
@@ -48,6 +49,7 @@ def button(icon, title, callback):
 
 class Stage:
     def setup_stage(self, box, label):
+        self.index = None
         self.karaoke = False
         self.demo = False
         self.position = 0
@@ -63,6 +65,9 @@ class Stage:
         self.preview = Gtk.Button(label="Try demo")
         self.preview.connect("clicked", self.toggle_demo)
         self.header.insert_child_after(self.preview, self.header.get_first_child())
+        if sys.platform == "darwin":
+            from mac_audio import MacAudio
+            self.mac = MacAudio(self)
         self.art = Gtk.DrawingArea(content_height=156, hexpand=True)
         self.art.set_draw_func(self.draw_stage)
         box.append(self.art)
@@ -260,7 +265,7 @@ class Stage:
             return True
         self.last_frame = now
         enabled = self.motion()
-        if self.anchor and self.anchor[3] and enabled:
+        if enabled and ((self.anchor and self.anchor[3]) or (self.mac and self.mac.live)):
             self.music_frame(dt)
             if self.kinetic.get_visible():
                 self.kinetic.queue_draw()
@@ -600,12 +605,14 @@ class Stage:
         self.visual_time = 2.0
         self.phase = 0
         if not self.demo:
+            if self.mac:
+                self.mac.demo()
             self.key = None
             self.refresh()
             return
         self.key = "demo"
         self.song.set_text("Last Light")
-        self.artist.set_text("Halo Sessions   ·   Silent preview")
+        self.artist.set_text("Halo Sessions · Instrumental" if self.mac else "Halo Sessions · Silent preview")
         self.badge.set_text("WORD SYNC   /   DEMO")
         self.button.set_sensitive(False)
         self.lines = []
@@ -626,6 +633,8 @@ class Stage:
         for row in self.rows:
             row.set_visible(True)
         self.anchor = (0, time.monotonic(), 1, True)
+        if self.mac:
+            self.mac.demo()
         self.update_buttons()
         self.render_theme()
         self.tick()
@@ -647,6 +656,8 @@ class Stage:
         )
         if self.demo:
             self.anchor = (seconds, time.monotonic(), 1, self.anchor[3])
+            if self.mac:
+                self.mac.demo()
             self.tick()
         else:
             self.command(
@@ -657,6 +668,8 @@ class Stage:
         if self.demo:
             if action == "PlayPause":
                 self.anchor = (self.position, time.monotonic(), 1, not self.anchor[3])
+                if self.mac:
+                    self.mac.demo()
             else:
                 self.seek(
                     (self.position + (4 if action == "Next" else -4))

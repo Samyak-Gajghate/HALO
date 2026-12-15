@@ -61,7 +61,7 @@ class Lights:
         )
 
     def rhythm(self, attack, pulse, bpm):
-        if self.demo or not self.audio_active():
+        if self.demo or not (self.audio_active() or (self.mac and self.mac.meter)):
             return
         self.pulse = pulse
         self.bpm = bpm
@@ -75,7 +75,7 @@ class Lights:
             self.pulse = math.exp(-(self.position % 0.5) / 0.155)
             self.bpm = 120
             self.beat_phase = (self.position % 0.5) * 2
-        elif self.audio_active() and time.monotonic() - self.signal_time < 0.38:
+        elif (self.audio_active() or (self.mac and self.mac.live)) and time.monotonic() - self.signal_time < 0.38:
             self.beat_phase = min(
                 1.0, (time.monotonic() - self.strike) * (self.bpm or 120) / 60
             )
@@ -83,7 +83,7 @@ class Lights:
             self.pulse = self.bpm = 0.0
             self.beat_phase = 1.0
             self.bands = [0.0] * 10
-        if self.demo or self.audio_active():
+        if self.demo or self.audio_active() or (self.mac and self.mac.live):
             # Accents advance the trajectories without jumping backwards on missed beats.
             speed = max(0.63, min(1.55, self.bpm / 120)) if self.bpm else 1.0
             self.visual_time += dt * self.speed * speed * (0.56 + 1.45 * self.pulse)
@@ -223,6 +223,8 @@ class Lights:
     def update_readout(self):
         if self.demo:
             label = "Demo · 120 BPM"
+        elif self.mac and self.mac.meter:
+            label = "Mac audio · live" if self.mac.live else "Waiting for Mac audio"
         elif not self.audio_active():
             label = "Monitor off"
         elif not self.key or not self.anchor or not self.anchor[3]:
@@ -312,7 +314,7 @@ class Lights:
                 self, "edge_palette", [self.accent, getattr(self, "soft", self.accent)]
             ),
         )
-        playing = bool(self.anchor and self.anchor[3])
+        playing = bool((self.anchor and self.anchor[3]) or (self.mac and self.mac.live))
         live = playing and (self.demo or now - self.signal_time < 0.6)
         serial = int(self.position * 2) if self.demo else self.hit_count
         level = (0.49 + self.pulse * 0.38 if self.demo else self.energy) if live else 0

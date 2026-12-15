@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<plist version="1.0"><dict>
+<key>CFBundleIdentifier</key><string>local.halo.audio</string>
+<key>CFBundleName</key><string>HALO Audio</string>
+<key>NSAudioCaptureUsageDescription</key><string>HALO uses Mac output audio to animate the selected theme. No sound is saved or uploaded.</string>
+</dict></plist>

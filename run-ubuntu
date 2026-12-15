@@ -1,0 +1,37 @@
+#!/bin/sh
+set -eu
+cd "$(dirname "$0")"
+[ "$(uname -s)" = Linux ] || { echo "On macOS use ./run-macos" >&2; exit 1; }
+export PATH="$HOME/.cargo/bin:$PATH"
+case ${1:-} in
+  --setup)
+    sudo apt-get update
+    sudo apt-get install build-essential ca-certificates python3 python3-gi python3-gi-cairo python3-cairo gir1.2-gtk-4.0 gir1.2-pango-1.0 gir1.2-gdkpixbuf-2.0 dbus-user-session dbus-daemon pulseaudio-utils
+    if ! command -v cargo >/dev/null; then
+      sudo apt-get install rustup
+      rustup default stable
+    fi
+    ;;
+  --check|'') ;;
+  *) echo "Usage: ./run-ubuntu [--setup|--check]" >&2; exit 2 ;;
+esac
+command -v cargo >/dev/null || { echo "Run ./run-ubuntu --setup or install stable Rust." >&2; exit 1; }
+/usr/bin/python3 -c 'import sys; assert sys.version_info >= (3,11); import gi,cairo; gi.require_version("Gtk","4.0"); from gi.repository import Gtk,Gio; import gi._gi_cairo' || {
+  echo "Run ./run-ubuntu --setup on Ubuntu 24.04 or newer." >&2; exit 1;
+}
+if [ -n "${1:-}" ]; then
+  cargo build --locked --bin halod
+  echo "Shared HALO build ready. Run ./run-ubuntu in your desktop session."
+  exit 0
+fi
+[ -n "${WAYLAND_DISPLAY:-}${DISPLAY:-}" ] || { echo "Run inside your Ubuntu desktop session." >&2; exit 1; }
+# WSLg supplies a display, but wsl.exe may launch outside the session bus.
+if [ -n "${WSL_DISTRO_NAME:-}" ]; then
+  if [ -z "${DBUS_SESSION_BUS_ADDRESS:-}" ] && [ -S "/run/user/$(id -u)/bus" ]; then
+    export DBUS_SESSION_BUS_ADDRESS="unix:path=/run/user/$(id -u)/bus"
+  fi
+  if [ -z "${DBUS_SESSION_BUS_ADDRESS:-}" ]; then
+    exec dbus-run-session -- /bin/sh ./run-halo
+  fi
+fi
+exec /bin/sh ./run-halo

@@ -166,7 +166,7 @@ class PlayerTools:
         self.volume.set_sensitive(False)
         if self.demo or not self.key:
             self.volume_note.set_text(
-                "Silent demo" if self.demo else "Waiting for music"
+                ("Use Mac volume" if self.mac else "Silent demo") if self.demo else "Waiting for music"
             )
             return
         self.volume_note.set_text("Reading player volume…")
