@@ -1,27 +1,42 @@
 # HALO
 
-HALO displays synchronized lyrics, animated scenes and music-reactive lighting. The shared desktop app uses GTK 4 and a Rust service. It follows music from a compatible player. No Docker installation is required.
+Play local music with synchronized lyrics and visuals that move with the beat. **HALO Portable runs offline in your browser on Windows, macOS and Ubuntu.** You only need one file. No terminal, installer, WSL or Docker is required.
 
-## Quick start on Windows, Mac and Ubuntu
+## Start listening
 
-Download the repository from **Code → Download ZIP** and extract it. Open **HALO.html** in a current browser on any of the three systems. You can also save just [HALO.html](HALO.html) using GitHub’s Download raw file button. No installer, server, WSL, Rust or Python is needed for the portable player.
+1. **[Download HALO as a ZIP](https://github.com/SayanChakraborty08/HALO/archive/refs/heads/main.zip)** and extract it. On Windows, right-click the ZIP and choose **Extract All**.
+2. Open the extracted **HALO-main** folder and double-click **HALO.html**. If it opens in a text editor, right-click the file and choose **Open with → Google Chrome**.
+3. Press **Play** to try the built-in demo, or choose **＋ Music** to play your own MP3 or WAV files.
 
-| Platform | Portable launcher |
+**Prefer a single file?** Open [HALO.html on GitHub](https://github.com/SayanChakraborty08/HALO/blob/main/HALO.html), click **Download raw file** near the top right, then open the saved file. You can move it anywhere and reopen it without an internet connection.
+
+### Try the controls
+
+| To do this | In HALO Portable |
 | --- | --- |
-| Windows | Double-click `run-windows.cmd` or `HALO.html` |
-| macOS | `./run-macos --portable` |
-| Ubuntu Desktop | `./run-ubuntu --portable` |
+| Queue songs | Select multiple files with **＋ Music** or drag them into the window. |
+| Show timed lyrics | Drop `Song.mp3` and `Song.lrc` together, or click **Lyrics** to load an LRC file. Click a lyric to jump to that line. |
+| Customize visuals | Open **Studio & queue** and choose Eclipse, Resonance or Silk. Adjust the palette, speed and response. |
+| Change tracks | Open **Studio & queue** and select a song, or use the previous and next buttons. |
 
-Press Play for the instrumental demo or choose **+ Music** to load local audio files. Drop a song and a matching .lrc file together for synchronized lyrics. Open **Studio & queue** to switch scenes, adjust colors and sensitivity or pick another track. Files stay in your browser session. Supported audio formats depend on your browser. Try MP3 or WAV.
+Your files stay on your device. The queue lasts until you close or reload the page. If a song won't play, try the demo first, check the player volume and your computer's audio output, then try an MP3 or WAV file. Format support varies by browser.
 
-Portable mode is a local player. It does not include online search, system audio monitoring, desktop overlays or the native Mac player. The optional GTK app below follows other players.
+### Other ways to launch the same player
+
+These shortcuts work from the extracted project folder. Opening **HALO.html** directly works on all three systems.
+
+| Windows | macOS | Ubuntu Desktop |
+| --- | --- | --- |
+| Double-click `run-windows.cmd` | `./run-macos --portable` | `./run-ubuntu --portable` |
 
 ## Optional GTK desktop installation
 
-Choose [macOS](#macos), [Ubuntu](#ubuntu) or [Windows with WSL](#windows-with-wsl). Install Git and clone the repository once. Replace `REPOSITORY_URL` with the HTTPS URL from the green **Code** button on this page. If you already have the source, open the existing project folder. For a private repository, sign in with a GitHub account that has access.
+**You can stop here if you only want the portable player.** The GTK desktop app follows music from another compatible player and supports platform-specific integrations. The portable player doesn't include system audio capture, desktop overlays or online music search. The standalone Swift player is a separate Mac project.
+
+Choose [macOS](#macos), [Ubuntu](#ubuntu) or [Windows with WSL](#windows-with-wsl). Use the extracted folder from the quick start, or clone the project with Git.
 
 ```sh
-git clone REPOSITORY_URL HALO
+git clone https://github.com/SayanChakraborty08/HALO.git
 cd HALO
 ```
 
@@ -43,7 +58,7 @@ The standalone Swift player is a separate Mac project. The shared installation d
 
 ### Ubuntu
 
-Use **Ubuntu 24.04 Desktop** with a graphical login. If Git is missing, install it with `sudo apt update && sudo apt install git` before cloning.
+Use **Ubuntu 24.04 Desktop** with a graphical login. If you plan to clone the project and Git is missing, install it with `sudo apt update && sudo apt install git` before cloning.
 
 ```sh
 ./run-ubuntu --setup

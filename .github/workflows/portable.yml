@@ -2,12 +2,13 @@ name: HALO Portable compatibility
 on:
   workflow_dispatch:
   push:
-    branches: [test/halo-portable]
+    branches: [main, test/halo-portable]
     paths:
       - HALO.html
       - run-windows.cmd
       - run-ubuntu
       - run-macos
+      - tests/launcher-check.sh
       - tests/portable.cjs
       - .github/workflows/portable.yml
 permissions:
