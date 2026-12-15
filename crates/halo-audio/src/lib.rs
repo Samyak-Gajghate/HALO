@@ -52,7 +52,7 @@ impl Meter {
 fn tone_and_silence() {
     let mut meter = Meter::default();
     let mut buf = [0; N * 2];
-    for (i, b) in buf.chunks_exact_mut(2).enumerate() {
+    for (i, b) in buf.as_chunks_mut::<2>().0.iter_mut().enumerate() {
         b.copy_from_slice(
             &((16000. * (TAU * 20. * i as f64 / N as f64).sin()) as i16).to_le_bytes(),
         );
