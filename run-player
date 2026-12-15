@@ -1,0 +1,39 @@
+#!/bin/sh
+set -eu
+cd "$(dirname "$0")"
+root="$PWD"
+venv="$root/target/linux-player"
+case "${1:-}" in
+  --setup)
+    sudo apt-get update
+    sudo apt-get install -y python3-pyqt6.qtwebengine python3-pyqt6.qtwebchannel python3-venv ffmpeg ca-certificates libgl1-mesa-dri fonts-dejavu-core
+    /usr/bin/python3 -m venv --system-site-packages "$venv"
+    "$venv/bin/python" -m pip install --disable-pip-version-check -r apps/linux-player/requirements.txt
+    ;;
+  --check|--smoke|'') ;;
+  *) echo 'Use ./run-ubuntu --player [--setup|--check|--smoke]' >&2; exit 2 ;;
+esac
+if [ ! -x "$venv/bin/python" ]; then
+    echo 'Run ./run-ubuntu --player --setup first.' >&2
+    exit 1
+fi
+export PATH="$venv/bin:$PATH"
+export PYTHONDONTWRITEBYTECODE=1
+cd apps/linux-player
+case "${1:-}" in
+  --check|--setup)
+    python -c 'from PyQt6.QtWebEngineWidgets import QWebEngineView; from PyQt6.QtWebChannel import QWebChannel; import yt_dlp,yt_dlp_ejs'
+    deno --version
+    command -v ffmpeg
+    command -v ffprobe
+    python -m unittest discover -p 'test_*.py'
+    echo 'Ready. Start with ./run-ubuntu --player'
+    ;;
+  --smoke)
+    sandbox=$(mktemp -d)
+    trap 'rm -rf -- "$sandbox"' EXIT
+    export XDG_CONFIG_HOME="$sandbox/config" XDG_DATA_HOME="$sandbox/data" XDG_CACHE_HOME="$sandbox/cache"
+    python app.py --smoke
+    ;;
+  *) exec python app.py ;;
+esac

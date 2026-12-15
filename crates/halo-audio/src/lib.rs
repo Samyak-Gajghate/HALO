@@ -11,8 +11,8 @@ impl Meter {
         let mut re = [0.; N];
         let mut im = [0.; N];
         let mut sum = 0.;
-        for (i, b) in bytes.chunks_exact(2).enumerate() {
-            let x = f64::from(i16::from_le_bytes([b[0], b[1]])) / 32768.;
+        for (i, b) in bytes.as_chunks::<2>().0.iter().enumerate() {
+            let x = f64::from(i16::from_le_bytes(*b)) / 32768.;
             sum += x * x;
             re[i.reverse_bits() >> (usize::BITS - N.ilog2())] =
                 x * (1. - (TAU * i as f64 / N as f64).cos()) * 0.5;
@@ -52,7 +52,7 @@ impl Meter {
 fn tone_and_silence() {
     let mut meter = Meter::default();
     let mut buf = [0; N * 2];
-    for (i, b) in buf.chunks_exact_mut(2).enumerate() {
+    for (i, b) in buf.as_chunks_mut::<2>().0.iter_mut().enumerate() {
         b.copy_from_slice(
             &((16000. * (TAU * 20. * i as f64 / N as f64).sin()) as i16).to_le_bytes(),
         );

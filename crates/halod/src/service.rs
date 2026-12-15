@@ -104,7 +104,7 @@ impl HaloService {
         if pixels.len() > 12288 || settings.len() > 1024 {
             return Err(zbus::fdo::Error::InvalidArgs("Oversized style".into()));
         }
-        let rgb: Vec<_> = pixels.chunks_exact(3).map(|c| [c[0], c[1], c[2]]).collect();
+        let rgb = pixels.as_chunks::<3>().0.to_vec();
         let palette = serde_json::to_string(&crate::palette::from_rgb(&rgb)).unwrap();
         Self::palette_changed(
             &bus,

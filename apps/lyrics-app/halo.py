@@ -45,6 +45,7 @@ class Window(Stage, Lights, LyricsView, PlayerTools, Gtk.ApplicationWindow):
         self.edge.append(box)
         box.set_hexpand(True)
         self.edge.add_css_class("edge")
+        self.mac = None
         self.init_lights()
 
         def label(style):
@@ -442,6 +443,8 @@ class Window(Stage, Lights, LyricsView, PlayerTools, Gtk.ApplicationWindow):
         self.change("pack", "aurora")
 
     def tick(self):
+        if self.mac:
+            self.mac.poll()
         self.ambient()
         self.audition.update()
         self.inhibit_idle(bool(self.key and self.anchor and self.anchor[3]))
@@ -507,7 +510,7 @@ class Window(Stage, Lights, LyricsView, PlayerTools, Gtk.ApplicationWindow):
         ).unpack()
 
     def refresh(self, *_):
-        if self.demo:
+        if self.demo or (self.mac and self.mac.meter):
             return
         connected = self.proxy.get_name_owner()
         data = self.call("GetNowPlaying")[0] if connected else {}
@@ -712,6 +715,8 @@ class Window(Stage, Lights, LyricsView, PlayerTools, Gtk.ApplicationWindow):
         self.get_application().add_action(self.shortcut)
 
     def stop(self):
+        if self.mac:
+            self.mac.stop()
         if self.frame_timer:
             GLib.source_remove(self.frame_timer)
             self.frame_timer = 0

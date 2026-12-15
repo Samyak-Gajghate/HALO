@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' qrc:; style-src 'self' 'unsafe-inline'; img-src https: data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>HALO</title>
+<link rel="stylesheet" href="style.css"></head>
+<body>
+<canvas id="gpu"></canvas><canvas id="fallback" hidden></canvas>
+<div id="shell">
+<header class="glass">
+<button id="home" title="Home"><i></i>HALO</button>
+<form id="find"><input id="query" type="search" placeholder="Search music or paste a track link" aria-label="Search"><button>Search</button></form>
+<button id="back">Back</button><button id="lyrics">Lyrics</button><button id="motion">Motion</button>
+<button id="studio">Studio</button><button id="themes">Themes</button>
+<button id="hide" title="Hide controls · Escape to restore">⤢</button>
+</header>
+<div id="notice" role="status" hidden></div>
+<main>
+<div id="browser">
+<nav><h4>DISCOVER</h4><div id="pages"></div><button id="import">＋ Import music</button>
+<h4>PLAYLISTS</h4><div id="lists"></div><button id="newList">＋ New playlist</button></nav>
+<article>
+<div id="hero"><small>HALO SESSIONS　 /　 01</small><h1>Last Light</h1><p>Explore the visualizer with the original demo.</p><button id="demo" class="accent">▶　Play demo</button></div>
+<div id="filters"></div><div class="row"><h2 id="heading">Home</h2><button id="playAll">Play all</button><button id="removeList">Delete playlist</button></div>
+<p id="status"></p><div id="results"></div>
+</article></div>
+<section id="stage" hidden>
+<div id="verse" hidden><div id="lyricsTools" class="glass">
+<button id="loadLrc">Import LRC</button><button id="lookup">Find lyrics</button>
+<button id="minus">− 0.1 s</button><button id="timing">0.0 s</button><button id="plus">+ 0.1 s</button>
+</div><div id="words"></div><small id="lyricStatus"></small></div>
+</section>
+<aside class="glass" id="drawer" hidden><div class="row"><h2 id="drawerTitle"></h2><button id="close">✕</button></div><div id="controls"></div></aside>
+</main>
+<footer class="glass">
+<div class="row"><button id="track"></button><button id="heart" title="Like or unlike">♡</button></div>
+<div><div class="center"><button id="shuffle" title="Shuffle">⤨</button><button id="prev" title="Previous">◀|</button><button id="play" class="accent" title="Play or pause">▶</button><button id="next" title="Next">|▶</button><button id="repeat" title="Repeat off, all, one">↻</button></div>
+<div class="row"><small id="now"></small><input type="range" id="seek" min="0" step=".05" value="0" aria-label="Seek"><small id="end"></small></div></div>
+<div class="row right"><button id="queue">Queue</button><button id="mute" title="Mute">◖))</button><input type="range" id="volume" max="1" min="0" step=".01" aria-label="Volume"><button id="full" title="Fullscreen">⛶</button></div>
+</footer>
+</div>
+<dialog id="menu"><form method="dialog"><div id="menuBody"></div><button>Close</button></form></dialog>
+<input id="file" type="file" hidden>
+<script src="qrc:///qtwebchannel/qwebchannel.js"></script>
+<script src="engine.js"></script><script src="scenes.js"></script><script src="palettes.js"></script>
+<script src="motion.js"></script><script src="player.js"></script>
+</body></html>

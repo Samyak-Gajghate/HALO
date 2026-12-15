@@ -1,0 +1,35 @@
+#!/bin/sh
+set -eu
+cd "$(dirname "$0")"
+if [ "${1:-}" = --portable ]; then exec open "$PWD/HALO.html"; fi
+[ "$(uname -s)" = Darwin ] && [ "$(uname -m)" = arm64 ] || {
+  echo "This launcher requires Apple silicon. On Ubuntu use ./run-ubuntu." >&2; exit 1;
+}
+export PATH="/opt/homebrew/bin:$HOME/.cargo/bin:$PATH"
+case ${1:-} in
+  --native)
+    [ -x HALO.app/Contents/MacOS/HALO ] || [ -x apps/mac-player/build.sh ] || { echo "Standalone Mac player sources are absent. Run ./run-macos for the shared app." >&2; exit 1; }
+    if [ ! -x HALO.app/Contents/MacOS/HALO ]; then ./apps/mac-player/build.sh; fi
+    exec open "$PWD/HALO.app" ;;
+  --setup)
+    command -v brew >/dev/null || { echo "Install Homebrew first." >&2; exit 1; }
+    brew install python@3.14 gtk4 pygobject3 py3cairo dbus
+    if ! command -v cargo >/dev/null; then brew install rust; fi ;;
+  --check|'') ;;
+  *) echo "Usage: ./run-macos [--portable|--setup|--check|--native]" >&2; exit 2 ;;
+esac
+for tool in cargo swiftc dbus-run-session python3.14; do
+  command -v "$tool" >/dev/null || { echo "Missing $tool. Install Xcode Command Line Tools and run ./run-macos --setup." >&2; exit 1; }
+done
+export XDG_DATA_DIRS="/opt/homebrew/share:${XDG_DATA_DIRS:-/usr/local/share:/usr/share}"
+/opt/homebrew/bin/python3.14 -c 'import gi,cairo; gi.require_version("Gtk","4.0"); from gi.repository import Gtk,Gio; import gi._gi_cairo' || {
+  echo "Run ./run-macos --setup for the GTK dependencies." >&2; exit 1;
+}
+if [ -n "${1:-}" ]; then
+  cargo build --locked --bin halod
+  cargo build --locked -p halo-audio --example preview
+  swiftc -typecheck tools/macos/MacAudio.swift
+  echo "Shared HALO build ready. Run ./run-macos."
+  exit 0
+fi
+exec ./Launch-HALO.command
