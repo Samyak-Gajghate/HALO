@@ -2,9 +2,23 @@
 
 HALO displays synchronized lyrics, animated scenes and music-reactive lighting. The shared desktop app uses GTK 4 and a Rust service. It follows music from a compatible player. No Docker installation is required.
 
-## Installation
+## Quick start on Windows, Mac and Ubuntu
 
-Choose [macOS](#macos), [Ubuntu](#ubuntu) or [Windows](#windows). Install Git and clone the repository once. Replace `REPOSITORY_URL` with the HTTPS URL from the green **Code** button on this page. If you already have the source, open the existing project folder. For a private repository, sign in with a GitHub account that has access.
+Download the repository from **Code → Download ZIP** and extract it. Open **HALO.html** in a current browser on any of the three systems. You can also save just [HALO.html](HALO.html) using GitHub’s Download raw file button. No installer, server, WSL, Rust or Python is needed for the portable player.
+
+| Platform | Portable launcher |
+| --- | --- |
+| Windows | Double-click `run-windows.cmd` or `HALO.html` |
+| macOS | `./run-macos --portable` |
+| Ubuntu Desktop | `./run-ubuntu --portable` |
+
+Press Play for the instrumental demo or choose **+ Music** to load local audio files. Drop a song and a matching .lrc file together for synchronized lyrics. Open **Studio & queue** to switch scenes, adjust colors and sensitivity or pick another track. Files stay in your browser session. Supported audio formats depend on your browser. Try MP3 or WAV.
+
+Portable mode is a local player. It does not include online search, system audio monitoring, desktop overlays or the native Mac player. The optional GTK app below follows other players.
+
+## Optional GTK desktop installation
+
+Choose [macOS](#macos), [Ubuntu](#ubuntu) or [Windows with WSL](#windows-with-wsl). Install Git and clone the repository once. Replace `REPOSITORY_URL` with the HTTPS URL from the green **Code** button on this page. If you already have the source, open the existing project folder. For a private repository, sign in with a GitHub account that has access.
 
 ```sh
 git clone REPOSITORY_URL HALO
@@ -39,7 +53,7 @@ Use **Ubuntu 24.04 Desktop** with a graphical login. If Git is missing, install 
 
 Setup uses sudo to install build tools, GTK, Python bindings, D-Bus and PulseAudio utilities. It sets up Rust if Cargo is missing. Run the app as your regular user. Play a song in an MPRIS-compatible Linux player in the same desktop session. **Try demo** is silent on Linux. For live lighting, use PulseAudio or PipeWire with PulseAudio compatibility.
 
-### Windows
+### Windows with WSL
 
 Use **Windows 11 or Windows 10 build 19044 or newer** with [WSL 2 and WSLg](https://learn.microsoft.com/en-us/windows/wsl/tutorials/gui-apps). HALO runs as a Linux app in a Windows desktop window. Install [Git for Windows](https://git-scm.com/download/win) before cloning.
 
@@ -49,9 +63,9 @@ Use **Windows 11 or Windows 10 build 19044 or newer** with [WSL 2 and WSLg](http
 4. Run the following commands. Use your Linux password when sudo prompts.
 
 ```powershell
-.\run-windows.cmd --setup
-.\run-windows.cmd --check
-.\run-windows.cmd
+.\run-windows-wsl.cmd --setup
+.\run-windows-wsl.cmd --check
+.\run-windows-wsl.cmd
 ```
 
 For a checkout inside the Ubuntu filesystem, use the Ubuntu commands from a WSL terminal. **Try demo** is silent. Playback integration requires an MPRIS player on the same Linux session bus. HALO does not directly read Windows media sessions or Windows system audio.

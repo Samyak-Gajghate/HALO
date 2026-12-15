@@ -1,6 +1,7 @@
 #!/bin/sh
 set -eu
 cd "$(dirname "$0")"
+if [ "${1:-}" = --portable ]; then exec xdg-open "$PWD/HALO.html"; fi
 [ "$(uname -s)" = Linux ] || { echo "On macOS use ./run-macos" >&2; exit 1; }
 export PATH="$HOME/.cargo/bin:$PATH"
 case ${1:-} in
@@ -13,7 +14,7 @@ case ${1:-} in
     fi
     ;;
   --check|'') ;;
-  *) echo "Usage: ./run-ubuntu [--setup|--check]" >&2; exit 2 ;;
+  *) echo "Usage: ./run-ubuntu [--portable|--setup|--check]" >&2; exit 2 ;;
 esac
 command -v cargo >/dev/null || { echo "Run ./run-ubuntu --setup or install stable Rust." >&2; exit 1; }
 /usr/bin/python3 -c 'import sys; assert sys.version_info >= (3,11); import gi,cairo; gi.require_version("Gtk","4.0"); from gi.repository import Gtk,Gio; import gi._gi_cairo' || {

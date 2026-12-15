@@ -1,0 +1,46 @@
+name: HALO Portable compatibility
+on:
+  workflow_dispatch:
+  push:
+    branches: [test/halo-portable]
+    paths:
+      - HALO.html
+      - run-windows.cmd
+      - run-ubuntu
+      - run-macos
+      - tests/portable.cjs
+      - .github/workflows/portable.yml
+permissions:
+  contents: read
+jobs:
+  portable:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, ubuntu-24.04, macos-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check Windows launcher
+        if: runner.os == 'Windows'
+        shell: cmd
+        run: call run-windows.cmd --check
+      - name: Check Unix launchers
+        if: runner.os != 'Windows'
+        run: |
+          sh -n run-macos
+          sh -n run-ubuntu
+          test -x run-macos
+          test -x run-ubuntu
+          sh tests/launcher-check.sh
+      - run: npm install --no-save --ignore-scripts --no-audit --no-fund playwright@1.56.1
+      - name: Play demo, import files and test offline scenes
+        run: node tests/portable.cjs
+        env:
+          CHANNEL: chrome

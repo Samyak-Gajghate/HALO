@@ -1,12 +1,18 @@
 # Working on HALO together
 
-All three launchers run the GTK app in apps/lyrics-app and the Rust service in crates/halod. Commit source changes and Cargo.lock together. Keep target/ and HALO.app local to each machine. Use the same branch and compare git rev-parse HEAD when troubleshooting.
+## Portable player
+
+Open `HALO.html` directly on all three systems. The same offline file runs via `run-windows.cmd`, `./run-macos --portable` or `./run-ubuntu --portable`. Edit this file to change the portable player across platforms. It contains the demo audio. No WSL or setup command is required.
+
+## Optional GTK desktop app
+
+The following launchers run the GTK app in apps/lyrics-app and the Rust service in crates/halod. Commit source changes and Cargo.lock together. Keep target/ and HALO.app local to each machine. Use the same branch and compare git rev-parse HEAD when troubleshooting.
 
 | Machine | One-time setup | Build check | Launch |
 | --- | --- | --- | --- |
 | Apple silicon Mac | `./run-macos --setup` | `./run-macos --check` | `./run-macos` |
 | Ubuntu 24.04 desktop | `./run-ubuntu --setup` | `./run-ubuntu --check` | `./run-ubuntu` |
-| Windows with WSL 2 | `.\run-windows.cmd --setup` | `.\run-windows.cmd --check` | `.\run-windows.cmd` |
+| Windows with WSL 2 | `.\run-windows-wsl.cmd --setup` | `.\run-windows-wsl.cmd --check` | `.\run-windows-wsl.cmd` |
 
 Run these from the repository root. Setup installs dependencies and builds the shared service. Normal launches use incremental Cargo builds. The first build needs network access. If Cargo is too old for the lockfile, install stable Rust through https://rustup.rs and reopen the terminal. On Ubuntu, if rustup is unavailable from apt, install stable Rust first and repeat setup.
 
