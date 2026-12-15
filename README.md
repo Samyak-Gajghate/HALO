@@ -2,7 +2,21 @@
 
 Play local music with synchronized lyrics and visuals that move with the beat. **HALO Portable runs offline in your browser on Windows, macOS and Ubuntu.** You only need one file. No terminal, installer, WSL or Docker is required.
 
-## Start listening
+## Ubuntu standalone music player
+
+For the streaming player, use **Ubuntu 24.04 Desktop** and open a terminal in the extracted project folder containing `run-player`. No Docker, Rust or browser setup is required.
+
+```sh
+chmod +x run-ubuntu run-player
+./run-ubuntu --player --setup
+./run-ubuntu --player
+```
+
+Setup uses sudo for Ubuntu packages and installs the audio resolver in a project virtual environment. Launch as your normal desktop user. After setup, only the last command is needed. Choose **Play demo** for a quick audio check, then **Motion → Studio** or **Lyrics**. Use **Import music** for local files. See [Ubuntu development and tests](CROSS-PLATFORM.md#ubuntu-standalone-player).
+
+Use `--player` for standalone playback. The older GTK companion below follows external players and uses a silent preview on Ubuntu.
+
+## Start listening with HALO Portable
 
 1. **[Download HALO as a ZIP](https://github.com/SayanChakraborty08/HALO/archive/refs/heads/main.zip)** and extract it. On Windows, right-click the ZIP and choose **Extract All**.
 2. Open the extracted **HALO-main** folder and double-click **HALO.html**. If it opens in a text editor, right-click the file and choose **Open with → Google Chrome**.
@@ -54,7 +68,7 @@ Use an **Apple silicon Mac** with [Homebrew](https://brew.sh/) installed under `
 
 Setup uses Homebrew for Python 3.14, GTK, PyGObject, Cairo, D-Bus and Rust. To launch again, run `./run-macos`. Choose **Try demo** to hear the instrumental. To react to system playback, enable **Mac audio** on macOS 14.2 or newer and allow system audio recording when prompted. See [Mac audio setup](tools/macos/README.md).
 
-The standalone Swift player is a separate Mac project. The shared installation does not include its YouTube search, streaming player or Metal Motion Studio.
+The standalone Swift player is a separate Mac project. The Ubuntu standalone player implements search, streaming and Motion Studio separately using Qt and WebGL.
 
 ### Ubuntu
 

@@ -1,5 +1,33 @@
 # Working on HALO together
 
+## Ubuntu standalone player
+
+From the project root run the following on Ubuntu 24.04 Desktop.
+
+```sh
+chmod +x run-ubuntu run-player
+./run-ubuntu --player --setup
+./run-ubuntu --player --check
+./run-ubuntu --player --smoke
+./run-ubuntu --player
+```
+
+Setup needs internet access and Ubuntu's Universe repository for Qt WebEngine. The check command runs offline tests. The muted smoke test opens a temporary player profile, plays the demo, seeks across a chunk boundary, and checks scenes, lyric navigation, theme and queue controls. A pass does not verify speakers. Play the demo normally to check routing. For missing sound check Settings → Sound and the app volume. For missing scenes check GPU drivers and WebGL 2 support. Orbit is the software fallback.
+
+### Development
+
+Edit `apps/linux-player/` and restart the player. The Python Qt window in `app.py` loads bundled HTML and connects to `media.py` via Qt WebChannel. No localhost server is required. `stream.py` implements the Mac player's indexed YouTube audio protocol. `engine.js` schedules PCM against the audio clock. `player.js` manages library and Studio controls. `motion.js` and `scenes.js` use eight audio bands and WebGL 2. The Swift and Linux UIs have separate implementations. Changes to one need to be ported and tested in the other.
+
+The player saves library references under `~/.local/share/halo-player` and preferences in the user's Qt profile. Reopen files from the same paths. Keep local music, profiles and `target/` out of Git. The portable player and GTK companion remain separate.
+
+### Playback and privacy
+
+- Search sends queries to YouTube, SoundCloud, Audius and Apple's US and India catalogs. Individual public YouTube, YouTube Music and SoundCloud HTTPS links are supported. Catalog entries use metadata to find a playable recording, which may differ from the release. Provider restrictions, live content, unavailable formats and regional blocks may prevent playback.
+- HALO can prefetch the top YouTube result, hovered tracks and the next queued track. The lightning symbol indicates recent preparation. Indexed YouTube M4A files up to 96 MiB are requested in roughly ten-second ranges. On some HLS sources, failed seeks require decoding from the beginning and can take longer.
+- Place a matching `.lrc` beside a local track or use **Import LRC**. Online lyrics use LRCLIB. Local tracks require confirmation before lookup. Click a line to seek, or use the timing buttons to adjust by 100 ms.
+- Choose **Themes** to edit or import a seven-color INI palette. Try `apps/linux-player/HALO-Afterglow.ini`. Studio saves named visual presets. Double-click the stage to hide controls, press Escape to restore them, or use F11 for fullscreen.
+- The standalone visualizer uses audio played inside HALO. For desktop lighting and following other apps use the GTK setup below.
+
 ## Portable player
 
 Open `HALO.html` directly on all three systems. The same offline file runs via `run-windows.cmd`, `./run-macos --portable` or `./run-ubuntu --portable`. Edit this file to change the portable player across platforms. It contains the demo audio. No WSL or setup command is required.
